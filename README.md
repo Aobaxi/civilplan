@@ -2,7 +2,7 @@
 
 用一份 JSON 描述工序、施工段和节拍，计算流水步距与总工期，生成黑白网格 PNG 或可编辑的 CAD DXF。PNG 和 DXF 共用 `schedule.py`，使用相同的步距与起止时刻。
 
-**[下载工具和四座涵洞算例（ZIP）](https://github.com/Aobaxi/construction-gantt/releases/download/v1.0.0/construction-gantt.zip)** · [校验值与版本说明](https://github.com/Aobaxi/construction-gantt/releases/tag/v1.0.0)
+**[下载工具和四座涵洞算例（ZIP）](https://github.com/Aobaxi/construction-gantt/releases/download/v1.1.0/construction-gantt.zip)** · [校验值与版本说明](https://github.com/Aobaxi/construction-gantt/releases/tag/v1.1.0)
 
 解压后在 examples 中打开 culverts.png 看排程，或用 CAD 打开 culverts.dxf 编辑。直接查看样例无需 Python。生成自己的图时，复制 culverts.json，按施工顺序修改各工序天数，再将 README 两条绘图命令中的 examples/culverts.json 换成新文件路径。
 
@@ -21,6 +21,15 @@ python -m unittest -v
 
 [四座涵洞算例](examples/culverts.json) 的施工顺序为三、二、一、四。四道工序依次从第 1、5、11、15 天开始，流水步距为 4、6、4 天。最后一道工序连续施工 22 天，总工期 36 天。
 
+## 另外两种排程
+
+| 输入文件 | 工序与分段 | 预期结果 |
+| --- | --- | --- |
+| [四段路面](examples/pavement.json) | 底基层、基层、面层，每段各 2 天 | 固定节拍，3 支队伍，12 天 |
+| [六段排水沟](examples/drainage.json) | 开挖、垫层、砌筑，每段分别为 2、4、6 天 | 成倍节拍，步距 2 天，6 支队伍，22 天 |
+
+排水沟算例中，开挖仅需一队，垫层分两队，砌筑分三队。第一段需 12 天，每隔 2 天再完成一段，六段共需 22 天。示例只演示排程算法，未计入养护和其他技术间歇。下载包的 examples 目录内附三个算例的 PNG 和 DXF。
+
 ## 输入约定
 
 - `processes` 按工序先后排列。每项包含工序名 `name` 和正整数天数数组 `durations`，每道工序的施工段数须一致。
@@ -36,3 +45,9 @@ python -m unittest -v
 按连续工作日计算，未计入节假日、技术间歇、额外搭接与资源冲突。仅用于初步排程和教学。每天一格，长工期或长标签请在 CAD 中调整比例和文字。
 
 PNG 需要微软雅黑、黑体、宋体、Noto Sans CJK SC 等中文字体之一。DXF 使用 R2010 格式，按 GRID、FRAME、BAR、TEXT 分层。文字样式 HZ 使用 simhei.ttf，缺少时可在 CAD 中替换中文字体。测试会重新读取 DXF，核对 16 条进度线、工期文字和结构审计结果。
+
+## 许可与来源
+
+自有代码采用 [MIT 许可证](LICENSE)。第三方组件沿用各自的许可。图片和演示素材不在自有代码授权范围内。
+
+PNG 绘制使用 Matplotlib，DXF 导出使用 ezdxf。两项依赖由 requirements.txt 安装，各自的许可证随发行包提供。示例图由仓库内的教学数据生成，未附字体文件。

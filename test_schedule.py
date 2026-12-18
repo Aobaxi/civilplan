@@ -15,6 +15,23 @@ def fixture(*times, mode="nonrhythmic"):
 
 
 class ScheduleTests(unittest.TestCase):
+    def test_published_examples(self):
+        for name, steps, days, crews, count in (
+            ('pavement', [2, 2], 12, 3, 4),
+            ('drainage', [2], 22, 6, 6),
+        ):
+            with self.subTest(name=name):
+                data = load(Path(__file__).parent / 'examples' / (name + '.json'))
+                rows, actual, total = plan(data)
+                self.assertEqual((actual, total, len(rows)), (steps, days, crews))
+                finish = [segment * 2 for segment in range(count)]
+                for _, segments in rows:
+                    for segment, start, duration in segments:
+                        self.assertEqual(finish[segment], start)
+                        finish[segment] = start + duration
+                self.assertEqual(max(finish), days)
+                self.assertEqual(sum(len(tasks) for _, tasks in rows), count * 3)
+
     def test_example(self):
         rows, steps, days = plan(load(Path(__file__).parent / "examples/culverts.json"))
         self.assertEqual(steps, [4, 6, 4])

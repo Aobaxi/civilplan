@@ -1,16 +1,16 @@
-# 流水施工横道图
+# CivilPlan｜施工进度计划编制系统
 
-用一份 JSON 描述工序、施工段和节拍，计算流水步距与总工期，生成黑白网格 PNG 或可编辑的 CAD DXF。PNG 和 DXF 共用 `schedule.py`，使用相同的步距与起止时刻。
+CivilPlan 根据施工段、工序和节拍计算流水步距与总工期，支持固定节拍、成倍节拍和无节奏流水施工。用一份 JSON 即可生成 PNG 横道图和可编辑的 CAD DXF，两种图纸共用同一份排程。
 
-**[下载工具和四座涵洞算例（ZIP）](https://github.com/Aobaxi/construction-gantt/releases/download/v1.1.0/construction-gantt.zip)** · [校验值与版本说明](https://github.com/Aobaxi/construction-gantt/releases/tag/v1.1.0)
+**[下载 CivilPlan 与三套算例（ZIP）](https://github.com/Aobaxi/civilplan/releases/download/v1.1.1/CivilPlan.zip)** · [校验值与版本说明](https://github.com/Aobaxi/civilplan/releases/tag/v1.1.1)
 
-解压后在 examples 中打开 culverts.png 看排程，或用 CAD 打开 culverts.dxf 编辑。直接查看样例无需 Python。生成自己的图时，复制 culverts.json，按施工顺序修改各工序天数，再将 README 两条绘图命令中的 examples/culverts.json 换成新文件路径。
+解压后打开 `examples` 目录，可以直接查看四座涵洞、四段路面和六段排水沟的 PNG，或用 CAD 编辑对应的 DXF。查看算例无需安装 Python。
 
 ![四座涵洞施工顺序为三、二、一、四，总工期 36 天](examples/culverts.png)
 
 ## 运行
 
-建议 Python 3.12。在仓库根目录执行以下命令，输出路径须为新文件。
+建议使用 Python 3.12。在解压后的 `CivilPlan` 目录或源码根目录执行以下命令。自定义排程时，复制 `examples/culverts.json`，按施工顺序修改各工序天数，再将两条绘图命令中的输入路径替换为新文件路径。输出文件须使用尚未占用的文件名。
 
 ```sh
 python -m pip install -r requirements.txt

@@ -2,6 +2,12 @@
 
 用一份 JSON 描述工序、施工段和节拍，计算流水步距与总工期，生成黑白网格 PNG 或可编辑的 CAD DXF。PNG 和 DXF 共用 `schedule.py`，使用相同的步距与起止时刻。
 
+**[下载工具和四座涵洞算例（ZIP）](https://github.com/Aobaxi/construction-gantt/releases/download/v1.0.0/construction-gantt.zip)** · [校验值与版本说明](https://github.com/Aobaxi/construction-gantt/releases/tag/v1.0.0)
+
+解压后在 examples 中打开 culverts.png 看排程，或用 CAD 打开 culverts.dxf 编辑。直接查看样例无需 Python。生成自己的图时，复制 culverts.json，按施工顺序修改各工序天数，再将 README 两条绘图命令中的 examples/culverts.json 换成新文件路径。
+
+![四座涵洞施工顺序为三、二、一、四，总工期 36 天](examples/culverts.png)
+
 ## 运行
 
 建议 Python 3.12。在仓库根目录执行以下命令，输出路径须为新文件。

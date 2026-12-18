@@ -1,0 +1,48 @@
+.printdesk .heading,.cadbar,.cadfoot,.cadbar>span{display:flex;align-items:center;gap:12px}
+.printdesk .heading{padding-block:10px;flex-wrap:wrap}
+.printdesk .heading .tools{margin-left:auto}
+.cadmeta,.cadfoot,.cadbar{color:var(--sub);font-size:13px}
+.cadbar,.cadfoot{padding:8px 20px;justify-content:space-between;flex-wrap:wrap}
+.cadfoot{justify-content:flex-start;align-items:flex-start;padding-block:14px}
+.cadfoot>span{flex:1}
+.cadstage{padding:22px;background:#dce2e3;overflow:auto}
+[data-theme=dark] .cadstage{background:#2c373e}
+.cadstage svg{display:block;width:100%;height:auto;margin:auto;box-shadow:0 3px 14px #0002}
+.cadstage.magnified{max-height:74vh}
+.cadstage.magnified svg{width:max(1600px,145%)}
+.cad-modal{max-width:min(685px,96vw);max-height:94dvh}
+.cad-modal .foot{position:sticky;bottom:0;background:var(--paper);padding-top:12px}
+.cadform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.cadform .wide{grid-column:1/-1}
+.cadform select,.cadform input{height:36px;margin-top:4px;width:100%;background:var(--soft);border-radius:6px;border:1px solid var(--edge);padding:5px 9px;color:var(--ink)}
+.cadform select{display:block}
+.cad-modal .content p{margin:13px 0 0;font-size:12px}
+@media(min-width:941px) and (max-width:1220px){
+ #top .shell{gap:12px;padding-inline:14px}
+ nav{gap:4px}nav button{padding-inline:7px}
+ #actions{gap:3px}
+}
+@media(max-width:1030px) and (min-width:741px){
+ nav button{font-size:13px;padding-inline:6px}
+ nav button svg,#actions button.more:after{display:none}
+ #top .shell{gap:7px}
+}
+@media(max-width:740px){
+ .cadstage{padding:8px}
+ nav button{font-size:13px}
+ .cadbar{gap:4px;padding-inline:10px}
+ .cadbar>span{font-size:12px}
+ .cadbar .tools{margin-left:auto}
+ .cadform{gap:9px}
+ .printdesk .heading{display:block}
+ .printdesk .tools{flex-wrap:wrap;gap:6px}
+ .printdesk .tools button{font-size:12px;padding-inline:7px;gap:4px}
+ .cadmeta{display:block;margin:4px 0 8px}
+}
+@media(max-width:520px){nav button svg{display:none}nav button{padding-inline:2px}.cad-modal .content{padding-inline:13px}}
+@media print{
+ #paperPrint.cadprint{margin:0;padding:0;line-height:0}
+ #paperPrint.cadprint section{overflow:hidden;width:420mm;height:296.8mm;break-after:page;break-inside:avoid}
+ #paperPrint.cadprint section:last-child{break-after:auto}
+ #paperPrint.cadprint svg{display:block;width:420mm;height:297mm}
+}

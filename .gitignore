@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 *.dxf
 *.png
+
+/dist/
+/webview2.nupkg
+/node_modules/
+desktop/check-*/

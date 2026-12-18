@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; base-uri 'none';form-action 'none'">
+<title>CivilPlan｜施工进度计划编制系统</title>
+<!--LICENSE-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="top"><div class="shell">
+  <div class="brand" title="CivilPlan 2.1 · 施工进度计划编制系统"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13765a"/><path d="M6 9h12M10 16h13M16 23h10" stroke="white" stroke-linecap="round" stroke-width="3.4"/></svg>CivilPlan</div>
+  <nav id="nav"></nav>
+  <div id="actions" class="tools"></div>
+</div></header>
+<main class="shell" id="main">
+  <section id="project">
+    <div class="project-left"><button id="editTitle" data-act="title" title="修改工程名称"></button>
+      <div class="meta"><label class="mode"><span id="modeIcon"></span><select id="mode" aria-label="流水方式"><option value="nonrhythmic">无节奏流水</option><option value="fixed">固定节拍流水</option><option value="multiple">成倍节拍流水</option></select><span id="modeArrow"></span></label><span class="sep"></span><span id="count"></span><span id="state"></span></div>
+    </div>
+    <div id="summary"></div>
+  </section>
+  <div id="alert" role="alert" hidden></div>
+  <div id="draftIssue" role="alert" hidden></div>
+  <section id="plan">
+    <section class="paper graph">
+      <div class="heading"><h2>施工进度横道图</h2><div id="legend"></div><div id="zoom" class="tools"></div></div>
+      <div id="drawing"></div>
+    </section>
+    <div id="bottom">
+      <section class="paper editor">
+        <div class="heading"><h2>施工节拍表</h2><span class="muted unit">单位 · 天</span><div id="edtools" class="tools"></div></div>
+        <div id="sheet"></div>
+        <div id="edfoot"></div>
+      </section>
+      <section class="paper" id="steps"></section>
+    </div>
+  </section>
+  <section id="process" hidden></section>
+  <section id="compare" hidden></section>
+  <section id="cad" hidden></section>
+  <footer><span>排程按工作日计算 · 休息日见 CAD 出图 · 未计技术间歇及资源冲突</span><button data-act="help">CivilPlan 2.1　使用说明</button></footer>
+</main>
+<div id="paperPrint"></div>
+<input type="file" id="file" accept=".json,.csv,.tsv,.txt" hidden>
+<div id="pop" hidden></div>
+<dialog id="dialog" aria-labelledby="prompt"></dialog>
+<div id="tip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script>/*APP*/</script>
+</body></html>

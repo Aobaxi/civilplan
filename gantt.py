@@ -85,7 +85,7 @@ def draw(data, out):
 
 def main():
     parser = argparse.ArgumentParser(description="CivilPlan｜施工进度计划编制系统 · 生成流水施工横道图 PNG")
-    parser.add_argument("--version", action="version", version="CivilPlan 1.1.1")
+    parser.add_argument("--version", action="version", version="CivilPlan 2.1.0")
     parser.add_argument("source", type=Path, help="UTF-8 JSON")
     parser.add_argument("output", type=Path, help=".png")
     args = parser.parse_args()
